@@ -83,6 +83,7 @@ QWidget *MainWindow::createCategoryPage(const QString &category) {
 
   grid->setSpacing(15);
   grid->setContentsMargins(15, 15, 15, 15);
+  grid->setAlignment(Qt::AlignTop | Qt::AlignLeft);
 
   const int columns = 3;
 

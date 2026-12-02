@@ -7,7 +7,7 @@ application:
   description: Editor de codigo da Microsoft
   version: latest
   category: development
-  icon: icons/vscode.png
+  icon: ":/images/apps/vscode.png"
   homepage: https://code.visualstudio.com/
 
 compatibility:

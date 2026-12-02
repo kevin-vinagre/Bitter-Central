@@ -4,6 +4,7 @@
 #include <QHBoxLayout>
 #include <QLabel>
 #include <QMouseEvent>
+#include <QPixmap>
 #include <QVBoxLayout>
 
 RecipeCard::RecipeCard(const Recipe &recipe, QWidget *parent)
@@ -29,36 +30,58 @@ RecipeCard::RecipeCard(const Recipe &recipe, QWidget *parent)
 void RecipeCard::setupUI(const Recipe &recipe) {
   auto *layout = new QVBoxLayout(this);
 
-  layout->setSpacing(8);
+  layout->setSpacing(6);
   layout->setContentsMargins(12, 12, 12, 12);
 
-  auto *name = new QLabel(recipe.name);
+  // Ícone
+  auto *icon = new QLabel(this);
+  icon->setFixedSize(64, 64);
+  icon->setAlignment(Qt::AlignCenter);
+  icon->setScaledContents(false);
 
-  name->setStyleSheet("font-size: 16px;"
+  QPixmap pixmap(recipe.icon);
+
+  if (!pixmap.isNull()) {
+    icon->setPixmap(pixmap.scaled(icon->size(), Qt::KeepAspectRatio,
+                                  Qt::SmoothTransformation));
+  }
+
+  icon->setStyleSheet("border: none;"
+                      "background: transparent;");
+
+  // Nome
+  auto *name = new QLabel(recipe.name, this);
+  name->setWordWrap(true);
+  name->setAlignment(Qt::AlignCenter);
+  name->setStyleSheet("font-size: 15px;"
                       "font-weight: bold;"
                       "border: none;"
                       "background: transparent;");
 
-  auto *description = new QLabel(recipe.description);
-
+  // Descrição
+  auto *description = new QLabel(recipe.description, this);
   description->setWordWrap(true);
-
-  description->setStyleSheet("border: none;"
+  description->setAlignment(Qt::AlignCenter);
+  description->setMaximumHeight(40);
+  description->setStyleSheet("font-size: 11px;"
+                             "border: none;"
                              "background: transparent;");
 
-  auto *category = new QLabel(recipe.category);
-
-  category->setStyleSheet("font-size: 11px;"
+  // Categoria
+  auto *category = new QLabel(recipe.category, this);
+  category->setAlignment(Qt::AlignCenter);
+  category->setStyleSheet("font-size: 10px;"
                           "color: #999;"
                           "border: none;"
                           "background: transparent;");
 
+  layout->addWidget(icon, 0, Qt::AlignHCenter);
   layout->addWidget(name);
   layout->addWidget(description);
   layout->addStretch();
   layout->addWidget(category);
 
-  setMinimumSize(180, 140);
+  setFixedSize(180, 190);
 }
 
 void RecipeCard::mousePressEvent(QMouseEvent *event) {

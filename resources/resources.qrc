@@ -4,5 +4,7 @@
         <file>images/ubuntu.png</file>
         <file>images/fedora.png</file>
         <file>images/linux.png</file>
+
+        <file>images/apps/vscode.png</file>
     </qresource>
 </RCC>
