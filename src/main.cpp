@@ -1,12 +1,14 @@
+#include "app/mainwindow.h"
+#include "core/platform_detector.h"
 #include <QApplication>
-#include "mainwindow.h"
 
-int main(int argc, char *argv[])
-{
-    QApplication a(argc, argv);
+int main(int argc, char *argv[]) {
+  QApplication a(argc, argv);
 
-    MainWindow w;
-    w.show();
+  PlatformInfo platform = PlatformDetector::detect();
 
-    return a.exec();
+  MainWindow w(platform);
+  w.show();
+
+  return a.exec();
 }

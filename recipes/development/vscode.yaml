@@ -1,0 +1,205 @@
+
+schema_version: 1
+
+application:
+  id: vscode
+  name: Visual Studio Code
+  description: Editor de codigo da Microsoft
+  version: latest
+  category: development
+  icon: icons/vscode.png
+  homepage: https://code.visualstudio.com/
+
+compatibility:
+  architectures:
+    - x86_64
+    - arm64
+
+  operating_systems:
+    - linux
+    - windows
+
+platforms:
+
+  # ==========================================
+  # FEDORA / NOBARA
+  # ==========================================
+
+  - id: linux-rpm
+    os: linux
+
+    distributions:
+      - fedora
+      - nobara
+
+    architectures:
+      - x86_64
+      - arm64
+
+    package_managers:
+      - dnf
+
+    requires_admin: true
+
+    steps:
+
+      - id: import_microsoft_key
+        name: Importar chave GPG da Microsoft
+        action: rpm_import_key
+        url: https://packages.microsoft.com/keys/microsoft.asc
+
+      - id: configure_vscode_repository
+        name: Configurar repositorio do VS Code
+        action: write_file
+        path: /etc/yum.repos.d/vscode.repo
+        content: |
+          [code]
+          name=Visual Studio Code
+          baseurl=https://packages.microsoft.com/yumrepos/vscode
+          enabled=1
+          autorefresh=1
+          type=rpm-md
+          gpgcheck=1
+          gpgkey=https://packages.microsoft.com/keys/microsoft.asc
+        permissions: "0644"
+
+      - id: refresh_dnf
+        name: Atualizar metadados DNF
+        action: execute_process
+        executable: dnf
+        arguments:
+          - makecache
+          - --refresh
+
+      - id: install_vscode
+        name: Instalar Visual Studio Code
+        action: install_package
+        package_manager: dnf
+        package: code
+
+      - id: verify_vscode
+        name: Verificar instalacao
+        action: verify_package
+        package_manager: dnf
+        package: code
+
+  # ==========================================
+  # UBUNTU
+  # ==========================================
+
+  - id: linux-deb
+    os: linux
+
+    distributions:
+      - ubuntu
+
+    architectures:
+      - x86_64
+      - arm64
+
+    package_managers:
+      - apt
+
+    requires_admin: true
+
+    steps:
+
+      - id: install_dependencies
+        name: Instalar dependencias
+        action: install_package
+        package_manager: apt
+        packages:
+          - wget
+          - gpg
+
+      - id: download_microsoft_key
+        name: Baixar chave GPG da Microsoft
+        action: download_file
+        url: https://packages.microsoft.com/keys/microsoft.asc
+        destination: /tmp/microsoft.asc
+        checksum_required: true
+
+      - id: convert_microsoft_key
+        name: Preparar chave GPG
+        action: execute_process
+        executable: gpg
+        arguments:
+          - --dearmor
+          - --yes
+          - --output
+          - /usr/share/keyrings/microsoft.gpg
+          - /tmp/microsoft.asc
+
+      - id: configure_vscode_repository
+        name: Configurar repositorio APT
+        action: write_file
+        path: /etc/apt/sources.list.d/vscode.sources
+        content: |
+          Types: deb
+          URIs: https://packages.microsoft.com/repos/code
+          Suites: stable
+          Components: main
+          Architectures: amd64,arm64
+          Signed-By: /usr/share/keyrings/microsoft.gpg
+        permissions: "0644"
+
+      - id: update_apt
+        name: Atualizar lista de pacotes
+        action: execute_process
+        executable: apt-get
+        arguments:
+          - update
+
+      - id: install_vscode
+        name: Instalar Visual Studio Code
+        action: install_package
+        package_manager: apt
+        package: code
+
+      - id: verify_vscode
+        name: Verificar instalacao
+        action: verify_package
+        package_manager: apt
+        package: code
+
+  # ==========================================
+  # WINDOWS
+  # ==========================================
+
+  - id: windows-winget
+    os: windows
+
+    distributions:
+      - windows
+
+    architectures:
+      - x86_64
+      - arm64
+
+    package_managers:
+      - winget
+
+    steps:
+
+      - id: check_winget
+        name: Verificar disponibilidade do WinGet
+        action: check_command
+        executable: winget
+        required: true
+
+      - id: install_vscode
+        name: Instalar Visual Studio Code
+        action: install_package
+        package_manager: winget
+        package: Microsoft.VisualStudioCode
+        arguments:
+          - --exact
+          - --silent
+          - --accept-source-agreements
+          - --accept-package-agreements
+
+      - id: verify_vscode
+        name: Verificar instalacao
+        action: verify_package
+        package_manager: winget
+        package: Microsoft.VisualStudioCode

@@ -55,9 +55,26 @@
         </property>
         <layout class="QHBoxLayout" name="horizontalLayout">
          <item>
+          <widget class="QLabel" name="platform_logo">
+           <property name="text">
+            <string>Platform</string>
+           </property>
+          </widget>
+         </item>
+         <item>
           <widget class="QLabel" name="label">
            <property name="text">
-            <string>TextLabel</string>
+            <string>Bitter Central</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLineEdit" name="search_FIELD"/>
+         </item>
+         <item>
+          <widget class="QPushButton" name="search_BTN">
+           <property name="text">
+            <string>Search</string>
            </property>
           </widget>
          </item>
@@ -66,19 +83,8 @@
       </widget>
      </item>
      <item>
-      <widget class="QTabWidget" name="tabWidget">
-       <widget class="QWidget" name="tab">
-        <attribute name="title">
-         <string>Tab 1</string>
-        </attribute>
-       </widget>
-       <widget class="QWidget" name="tab_2">
-        <attribute name="title">
-         <string>Tab 2</string>
-        </attribute>
-       </widget>
-      </widget>
-     </item>
+        <widget class="QTabWidget" name="categoryTabs"/>
+    </item>
     </layout>
    </widget>
   </widget>
